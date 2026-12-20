@@ -1,0 +1,150 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "agent_servers": {
+    "cursor": {
+      "type": "custom",
+      "command": "/bin/bash",
+      "args": [
+        "-lc",
+        "agent=$(ls -d \"$HOME\"/.local/share/zed/external_agents/registry/cursor/v_*/dist-package/cursor-agent 2>/dev/null | sort -V | tail -n1) && exec \"$agent\" --trust acp"
+      ],
+      "default_config_options": {
+        "mode": "ask"
+      }
+    }
+  },
+  "agent": {
+    "dock": "right",
+    "threads_sidebar": {
+      "position": "right"
+    }
+  },
+  "project_panel": {
+    "dock": "left"
+  },
+  "outline_panel": {
+    "dock": "left"
+  },
+  "git_panel": {
+    "dock": "left"
+  },
+  "collaboration_panel": {
+    "dock": "left"
+  },
+  "auto_install_extensions": {
+    "html": true,
+    "catppuccin": true,
+    "material-icon-theme": true
+  },
+  "theme": "Catppuccin Mocha",
+  "icon_theme": "Material Icon Theme",
+  "ui_font_size": 16,
+  "buffer_font_size": 15,
+  "buffer_font_family": "JetBrainsMonoNL Nerd Font Mono",
+  "buffer_font_fallbacks": [
+    "JetBrainsMonoNL Nerd Font",
+    "monospace"
+  ],
+  "terminal": {
+    "font_family": "JetBrainsMonoNL Nerd Font Mono",
+    "font_fallbacks": [
+      "JetBrainsMonoNL Nerd Font",
+      "monospace"
+    ]
+  },
+  "autosave": {
+    "after_delay": {
+      "milliseconds": 1000
+    }
+  },
+  "format_on_save": "on",
+  "preferred_line_length": 88,
+  "minimap": {
+    "show": "never"
+  },
+  "sticky_scroll": {
+    "enabled": true
+  },
+  "indent_guides": {
+    "enabled": true,
+    "active_line_width": 2
+  },
+  "colorize_brackets": true,
+  "diagnostics": {
+    "include_warnings": true,
+    "inline": {
+      "enabled": true
+    }
+  },
+  "languages": {
+    "Python": {
+      "format_on_save": "on",
+      "preferred_line_length": 88,
+      "formatter": {
+        "language_server": {
+          "name": "ruff"
+        }
+      },
+      "code_actions_on_format": {
+        "source.organizeImports.ruff": false
+      },
+      "language_servers": [
+        "basedpyright",
+        "ruff"
+      ]
+    }
+  },
+  "lsp": {
+    "ruff": {
+      "initialization_options": {
+        "settings": {
+          "lineLength": 88,
+          "lint": {
+            "select": [
+              "E",
+              "W",
+              "F",
+              "I",
+              "N",
+              "UP",
+              "PT",
+              "B",
+              "SIM"
+            ]
+          },
+          "configuration": {
+            "line-length": 88,
+            "lint": {
+              "select": [
+                "E",
+                "W",
+                "F",
+                "I",
+                "N",
+                "UP",
+                "PT",
+                "B",
+                "SIM"
+              ],
+              "pep8-naming": {
+                "extend-ignore-names": [
+                  "EC"
+                ]
+              }
+            },
+            "format": {
+              "quote-style": "double"
+            }
+          }
+        }
+      }
+    }
+  }
+}
